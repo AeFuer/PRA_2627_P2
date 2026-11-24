@@ -32,7 +32,7 @@ class TableEntry {
 		}
 
 		friend std::ostream& operator<<(std::ostream &out, const TableEntry<V> &te){
-			out << "Key: " << te.key << ", Value: " << te.value << std::endl;
+			out << "'" << te.key << "' => " << te.value << std::endl;
 			return out;
 		}
     
