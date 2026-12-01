@@ -11,7 +11,7 @@ class Dict {
 
 		virtual V remove(std::string key) = 0;
 
-		int entries = 0;
+		virtual	int entries() = 0;
 };
 
 #endif

@@ -19,7 +19,7 @@ class HashTable: public Dict<V> {
 		int h(std::string key){
 			int x = 13;
 			int s = 0;
-			for(i = key.size()-1; i >= 0; i++){
+			for(int i = key.size()-1; i >= 0; i--){
 				s = s*x + (int)key[i];
 				s %= this->max;
 			}
@@ -28,23 +28,22 @@ class HashTable: public Dict<V> {
 
     public:
         HashTable(int size){
-			table = new ListLinked();
+			table = new ListLinked<TableEntry<V>>[size];
 			n = 0;
 			max = size;
 		}
 
 		~HashTable(){
-			delete table;
+			delete[] table;
 		}
 		
-		void insert(std::string key, V value) override {
-			TableEntry<V> e = new TableEntry(key,value);
-			
+		void insert(std::string key, V value) override {			
 			int pos = h(key);
-			if(table[pos].search(e) != -1){
+			if(table[pos].search(TableEntry<V>(key)) != -1){
+
 				throw std::runtime_error("Key already exists in Dictionary");
 			}
-			table[pos].append = e; 
+			table[pos].append(TableEntry<V>(key,value)); 
 			n++;
 		}
 
@@ -60,14 +59,14 @@ class HashTable: public Dict<V> {
 
 		V remove(std::string key) override {
 			int pos = h(key);
-			int pos2 = table[pos].search(Tablentry<V>(key));
+			int pos2 = table[pos].search(TableEntry<V>(key));
 			if(pos2 == -1){
 				throw std::runtime_error("Not Removed: Key not found");
 			}
 			V out = table[pos][pos2].value;
-			table[pos].remove[pos2];
+			table[pos].remove(pos2);
 			n--;
-			return V;
+			return out;
 		}
 
 		int capacity(){
@@ -79,14 +78,16 @@ class HashTable: public Dict<V> {
 		}
 
 		V operator[](std::string key){
-			search(key);
+			V out = search(key);
+			return out;
 		}
 
-		friend std::ostream& operator<<(std::ostream out&, const HashTable<V> &th){
-			out << "Hash Table " << "(" << th.entries << " entries, " << th.capacity << " max capacity):" << endl;
-			for(int i = 0; i < th.capacity; i++){
-				out << th[i];
+		friend std::ostream& operator<<(std::ostream &out, const HashTable<V> &th){
+			out << "Hash Table " << "(" << th.n << " entries, " << th.max << " max capacity):" << std::endl;
+			for(int i = 0; i < th.max; i++){
+				out << "Pos[" << i << "]:" << th.table[i] << std::endl;
 			}
+			out << "FIN" << std::endl;
 			return out;
 		}
 };
