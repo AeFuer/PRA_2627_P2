@@ -6,18 +6,18 @@
 template <typename T> 
 class BSNode {
     public:
-        T data;
+        T elem;
 		BSNode<T>* left
 		BSNode<T>* right
 
-		BSNode(T data, BSNode<T>* left = nullptr, BSNode<T>* right = nullptr){
-			this->data = data;
+		BSNode(T elem, BSNode<T>* left = nullptr, BSNode<T>* right = nullptr){
+			this->elem = elem;
 			this->left=left;
 			this->right=right;
 		}
 		
 		friend std::ostream& operator<<(std::operator &out, const BSNode<T> &bsn){
-			out << bsn.data << " => [" << bsn.left->data << "," << bsn.right->data << "]" << endl;
+			out << bsn.elem << " => [" << bsn.left->elem << "," << bsn.right->elem << "]" << endl;
 			return out;
 		}
     
