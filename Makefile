@@ -19,7 +19,7 @@ Hash: bin/testHashTable
 
 bin/testBSTree: test/testBSTree.cpp
 	mkdir -p bin
-	g++ -o bin/testBSTree.cpp test/testBSTree.cpp -I include -Wall -Wextra
+	g++ -o bin/testBSTree test/testBSTree.cpp -I include -Wall -Wextra
 
 BST: bin/testBSTree
 

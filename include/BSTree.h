@@ -3,6 +3,7 @@
 
 #include <ostream>
 #include <stdexcept>
+#include <string>
 #include "BSNode.h"
 
 template <typename T> 
@@ -15,13 +16,12 @@ class BSTree {
 			if(n == nullptr){
 				throw std::runtime_error("Node not Found");
 			}
-			if(n->elem == e){
-				return n;
-			} else if(e < n->elem){
-				search(n->left);
-			} else {
-				search(n->right);
+			if(e < n->elem){
+				search(n->left,e);
+			} else if(e > n->elem){
+				search(n->right,e);
 			}
+			return n;
 		}
 
 		BSNode<T>* insert(BSNode<T>* n, T e) const {
@@ -35,9 +35,10 @@ class BSTree {
 			} else {
 				throw std::runtime_error("Node Already exists");
 			}
+			return n;
 		}
 
-        void printTree(Node* r, string& out, int space = 0) const {
+        void printTree(BSNode<T>* r, std::string& out, int space = 0) const {
             if(r == nullptr){
                 out = "NULL";
                 return;
@@ -47,16 +48,16 @@ class BSTree {
                 out += "-";
             }
             out += ">";
-            out += r->data + " (" + to_string(r->x) + "," + to_string(r->y) + ") = (";
+            out += r->elem + "=> (";
             if(r->left == nullptr){
                 out += "NULL, ";
             } else {
-                out += r->left->data + ", ";
+                out += r->left->elem + ", ";
             }
             if(r->right == nullptr){
                 out += "NULL)\n";
             } else {
-                out += r->right->data + ")\n";
+                out += r->right->elem + ")\n";
             }
             if(r->left != nullptr){
                 printTree(r->left,out,space+1);
@@ -91,7 +92,7 @@ class BSTree {
 			}
 			if(n->right != nullptr){
 				return max(n->right);
-			else{
+			}else{
 				return n->elem;
 			}
 		}
@@ -99,13 +100,13 @@ class BSTree {
 		BSNode<T>* remove_max(BSNode<T>* n){
 			if(n->right == nullptr){
 				return n->left;
-			else{
+			}else{
 				n->right = remove_max(n->right);
 				return n;
 			}
 		}
 
-		void destroyer(Node* node){
+		void destroyer(BSNode<T>* node){
             if(node != nullptr){
                 destroyer(node->left);
                 destroyer(node->right);
@@ -137,11 +138,13 @@ class BSTree {
 		}
 
 		void insert(T e) const{
-			insert(e);
+			insert(root,e);
 		}
 
-		friend std::ostream& operator<<(std::ostream &out, const BST &tree){
-            return out << tree.printTree();
+		friend std::ostream& operator<<(std::ostream &out, const BSTree &tree){
+			std::string str = "";
+			tree.printTree(tree.root,str);
+            return out << str;
         }
 
 		void remove(T e){
