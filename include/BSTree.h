@@ -17,56 +17,59 @@ class BSTree {
 				throw std::runtime_error("Node not Found");
 			}
 			if(e < n->elem){
-				search(n->left,e);
+				return search(n->left,e);
 			} else if(e > n->elem){
-				search(n->right,e);
+				return search(n->right,e);
 			}
 			return n;
 		}
 
-		BSNode<T>* insert(BSNode<T>* n, T e) const {
+		BSNode<T>* insert(BSNode<T>* n, T e){
 			if(n == nullptr){
 				n = new BSNode<T>(e);
 				return n;
 			} else if(e < n->elem){
 				n->left = insert(n->left, e);
+				return n;
 			} else if(e > n->elem){
 				n->right = insert(n->right, e);
+				return n;
 			} else {
 				throw std::runtime_error("Node Already exists");
 			}
-			return n;
 		}
 
-        void printTree(BSNode<T>* r, std::string& out, int space = 0) const {
+		std::ostream& printTree(BSNode<T>* r, std::ostream& out, int space = 0) const {
             if(r == nullptr){
-                out = "NULL";
-                return;
+                out << "NULL";
+                return out;
             }
 
             for(int i = 0; i < space; i++){
-                out += "-";
+                out << "-";
             }
-            out += ">";
-            out += r->elem + "=> (";
+            out << ">";
+            out << r->elem << "=> (";
             if(r->left == nullptr){
-                out += "NULL, ";
+                out << "NULL, ";
             } else {
-                out += r->left->elem + ", ";
+                out << r->left->elem << ", ";
             }
             if(r->right == nullptr){
-                out += "NULL)\n";
+                out << "NULL)" << std::endl;
             } else {
-                out += r->right->elem + ")\n";
+                out << r->right->elem << ")" << std::endl;
             }
             if(r->left != nullptr){
-                printTree(r->left,out,space+1);
+               printTree(r->left,out,space+1);
             }
             if(r->right != nullptr){
                 printTree(r->right,out,space+1);
             }
+			return out;
         }			
 		
+
 		BSNode<T>* remove(BSNode<T>* n, T e){
 			if(n == nullptr){
 				throw std::runtime_error("Node not Found");
@@ -78,7 +81,7 @@ class BSTree {
 			} else {
 				if(n->left != nullptr && n->right != nullptr){
 					n->elem = max(n->left);
-					n->right = remove_max(n->left);
+					n->left = remove_max(n->left);
 				}else{
 					n = (n->left != nullptr) ? n->left : n->right;
 				}
@@ -137,18 +140,18 @@ class BSTree {
 			return search(e);
 		}
 
-		void insert(T e) const{
-			insert(root,e);
+		void insert(T e){
+			root = insert(root,e);
+			nelem++;
 		}
 
 		friend std::ostream& operator<<(std::ostream &out, const BSTree &tree){
-			std::string str = "";
-			tree.printTree(tree.root,str);
-            return out << str;
+            return tree.printTree(tree.root, out);
         }
 
 		void remove(T e){
 			root = remove(root, e);
+			nelem--;
 		}
 };
 
