@@ -16,7 +16,7 @@ class HashTable: public Dict<V> {
 		int max;
 		ListLinked<TableEntry<V>>* table;
 
-		int h(std::string key){
+		int h(std::string key) const {
 			int x = 13;
 			int s = 0;
 			for(int i = key.size()-1; i >= 0; i--){
@@ -47,7 +47,7 @@ class HashTable: public Dict<V> {
 			n++;
 		}
 
-		V search(std::string key) override {
+		V search(std::string key) const override {
 			int pos = h(key);
 			int pos2 = table[pos].search(TableEntry<V>(key));
 			if(pos2 == -1){
@@ -69,15 +69,15 @@ class HashTable: public Dict<V> {
 			return out;
 		}
 
-		int capacity(){
+		int capacity() const {
 			return max;
 		}
 
-        int entries() override {
+        int entries() const override {
 			return n;
 		}
 
-		V operator[](std::string key){
+		V operator[](std::string key) const {
 			V out = search(key);
 			return out;
 		}

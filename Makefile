@@ -26,7 +26,7 @@ BST: bin/testBSTree
 
 bin/testBSTreeDict: test/testBSTreeDict.cpp
 	mkdir -p bin
-	g++ -o bin/testBSTreeDict test/testBSTreeDict.cpp -I include -Wall Wextra
+	g++ -o bin/testBSTreeDict test/testBSTreeDict.cpp -I include -Wall -Wextra
 
 BSTDict: bin/testBSTreeDict
 
