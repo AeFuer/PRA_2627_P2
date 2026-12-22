@@ -16,8 +16,8 @@ class BSNode {
 			this->right=right;
 		}
 		
-		friend std::ostream& operator<<(std::operator &out, const BSNode<T> &bsn){
-			out << bsn.elem << " => [" << bsn.left->elem << "," << bsn.right->elem << "]" << endl;
+		friend std::ostream& operator<<(std::ostream &out, const BSNode<T> &bsn){
+			out << bsn.elem << " => [" << bsn.left->elem << "," << bsn.right->elem << "]" << std::endl;
 			return out;
 		}
     
