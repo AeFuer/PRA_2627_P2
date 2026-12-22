@@ -69,6 +69,13 @@ class BSTree {
 			return out;
         }			
 		
+		void print_inorder(std::ostream &out, BSNode<T>* r) const {
+			if(r != nullptr){
+				print_inorder(out, r->left);
+				out << r->elem << " ";
+				print_inorder(out, r->right);
+			}
+		}
 
 		BSNode<T>* remove(BSNode<T>* n, T e){
 			if(n == nullptr){
@@ -146,7 +153,11 @@ class BSTree {
 		}
 
 		friend std::ostream& operator<<(std::ostream &out, const BSTree &tree){
-            return tree.printTree(tree.root, out);
+			out << "In Order: ";
+			tree.print_inorder(out,tree.root); 
+			out << std::endl;
+			tree.printTree(tree.root, out);
+			return out;
         }
 
 		void remove(T e){
